@@ -1,4 +1,6 @@
-## 2.5.0 - unreleased
+## 2.5.0 - 2026-12-10
+
+CHANGED:
 
 - Require one parameter per line for constructors that promote properties, even if they have only one parameter.
 - Put each attribute in its own group on a separate line after the doc comment.
