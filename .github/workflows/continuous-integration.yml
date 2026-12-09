@@ -1,0 +1,24 @@
+name: Continuous Integration
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ["7.4", "8.0", "8.1", "8.2", "8.3", "8.4", "8.5", "8.6"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "${{ matrix.php }}"
+          tools: composer:v2
+          coverage: none
+      - run: composer validate --strict
+      - run: composer update --no-interaction --prefer-dist
+      - run: vendor/bin/phpcs --standard=src/WoohooLabs/ruleset.xml src
+      - run: bash tests/promoted-constructor.sh

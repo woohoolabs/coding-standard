@@ -32,15 +32,31 @@ The only thing you need before getting started is [Composer](https://getcomposer
 To install the latest version of this library, run the command below:
 
 ```bash
-$ composer require woohoolabs/coding-standard
+$ composer require --dev woohoolabs/coding-standard
 ```
 
-The latest version of PHP Coding Standard requires PHP 7.4 at least.
+Version 2.5 requires PHP 7.4 or later, PHP_CodeSniffer 4.0.4 or later in the 4.x series, and Slevomat Coding Standard 8.32.0 or later in the 8.x series.
 
 ## Usage
 
 Just add the default `phpcs.xml` file (it can be found in the root directory) to your project and you are ready to use
 the Woohoo Labs. Coding Standard when running `phpcs`.
+
+If PHPCS runs on a newer PHP version than your project supports, specify the minimum PHP version in your
+`phpcs.xml`. For example, `<config name="php_version" value="70400"/>` keeps the exception variable in
+`catch` blocks so the code still runs on PHP 7.4.
+
+When a constructor promotes a property, put every parameter on its own line, including ordinary parameters.
+This also applies to constructors with a single promoted property. Run `phpcbf` to apply the formatting automatically.
+
+```php
+public function __construct(
+    string $namespace,
+    private readonly bool $recursive = true
+) {
+    $this->namespace = trim($namespace, "\\");
+}
+```
 
 ## Versioning
 
