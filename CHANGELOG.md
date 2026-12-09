@@ -1,3 +1,13 @@
+## 2.5.0 - unreleased
+
+- Require one parameter per line for constructors that promote properties, even if they have only one parameter.
+- Put each attribute in its own group on a separate line after the doc comment.
+- Enforce spacing in compound types (`(A&B)|C`), return types, named arguments (`name: $value`), arrow functions, backed enums (`enum Status: string`), and enum cases.
+- Require strict mode for calls such as `in_array()` and `array_search()`.
+- Omit unused exception variables in `catch` blocks on PHP 8 and later.
+- Require PHP_CodeSniffer 4.0.4 or later in the 4.x series and Slevomat Coding Standard 8.32.0 or later in the 8.x series.
+- Test on PHP 8.5 and 8.6 and use the replacement for the deprecated language construct spacing sniff.
+
 ## 2.4.0 - 2023-08-13
 
 CHANGED:
